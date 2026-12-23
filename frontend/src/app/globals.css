@@ -1,0 +1,401 @@
+/* ========================================
+   Global Styles
+======================================== */
+
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+
+/* ========================================
+   Application Layout
+======================================== */
+
+.app-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+}
+
+
+/* ========================================
+   Sidebar
+======================================== */
+
+.sidebar {
+    background: #111827;
+    color: white;
+    padding: 28px 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+
+/* ========================================
+   Brand Section
+======================================== */
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.brand div {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand span {
+    color: #9ca3af;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+
+/* ========================================
+   Document Upload
+======================================== */
+
+.upload-button {
+    border: 1px solid #4b5563;
+    border-radius: 10px;
+    padding: 12px;
+
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+}
+
+.upload-button input {
+    display: none;
+}
+
+.upload-button.disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* ========================================
+   Index Status
+======================================== */
+
+.index-status {
+    color: #d1d5db;
+    font-size: 13px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+}
+
+.new-chat-button {
+    width: 100%;
+    border: 1px solid #4b5563;
+    border-radius: 10px;
+    background: transparent;
+    color: white;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.new-chat-button:hover {
+    background: #1f2937;
+}
+
+.history-list {
+    min-height: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+}
+
+.history-heading {
+    color: #9ca3af;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+}
+
+.history-empty {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.history-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.history-item.active {
+    background: #374151;
+}
+
+.history-open,
+.history-delete {
+    border: 0;
+    background: transparent;
+    color: #e5e7eb;
+    cursor: pointer;
+}
+
+.history-open {
+    min-width: 0;
+    padding: 9px 8px;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-delete {
+    padding: 7px;
+    color: #9ca3af;
+    opacity: 0;
+}
+
+.history-item:hover .history-delete,
+.history-item.active .history-delete {
+    opacity: 1;
+}
+
+.history-delete:hover {
+    color: #f87171;
+}
+
+
+/* ========================================
+   Main Workspace
+======================================== */
+
+.workspace {
+    height: 100vh;
+    min-width: 0;
+    padding: 24px 36px 30px;
+
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+}
+
+
+/* ========================================
+   Chat Window
+======================================== */
+
+.chat-window {
+    overflow-y: auto;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   Empty State
+======================================== */
+
+.empty-state {
+    height: 70vh;
+
+    display: grid;
+    place-content: center;
+
+    text-align: center;
+    color: #64748b;
+}
+
+.empty-state h1 {
+    color: #172033;
+    margin-bottom: 8px;
+}
+
+
+/* ========================================
+   Chat Messages
+======================================== */
+
+.message {
+    max-width: 780px;
+    margin: 18px 0;
+    padding: 16px 18px;
+    border-radius: 14px;
+    line-height: 1.55;
+}
+
+/* User Message */
+
+.message.user {
+    margin-left: auto;
+    background: #2563eb;
+    color: white;
+}
+
+/* Assistant Message */
+
+.message.assistant {
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+/* Message Content */
+
+.message-content p:first-child {
+    margin-top: 0;
+}
+
+.message-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   Document Sources
+======================================== */
+
+.sources {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 14px;
+    padding-top: 12px;
+    color: #475569;
+}
+
+.source-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.source-card {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+
+    background: #eff6ff;
+    color: #1d4ed8;
+
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   AI Thinking Indicator
+======================================== */
+
+.thinking {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto 8px;
+
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   Chat Input
+======================================== */
+
+.chat-input {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+
+    display: flex;
+    gap: 10px;
+
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 8px;
+
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+.chat-input input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    padding: 8px 10px;
+    font-size: 15px;
+}
+
+
+/* ========================================
+   Send Button
+======================================== */
+
+.chat-input button {
+    border: 0;
+    background: #2563eb;
+    color: white;
+
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.chat-input button:disabled {
+    background: #94a3b8;
+    cursor: default;
+}
+
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 760px) {
+
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+    }
+
+    .workspace {
+        height: auto;
+        min-height: 70vh;
+        padding: 20px 16px;
+    }
+
+}
