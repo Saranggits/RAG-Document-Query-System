@@ -14,13 +14,22 @@
 
 </div>
 
----
-
 ## Overview
 
 **IntelliDocs AI** is a full-stack document question-answering system built using Retrieval-Augmented Generation (RAG). It allows users to upload documents, ask questions in natural language, and obtain context-aware answers based on relevant document content.
 
 Instead of relying solely on a language model's existing knowledge, the system retrieves relevant document chunks and provides them to an LLM as context for response generation. This approach helps improve answer relevance and reduce unsupported responses.
+
+## Application Preview
+
+<div align="center">
+  <img
+    src="screenshots/dashboard.webp"
+    alt="IntelliDocs AI Dashboard"
+    width="100%"
+  />
+  <p><i>IntelliDocs AI — Document Query Interface</i></p>
+</div>
 
 ## Key Features
 
