@@ -9,7 +9,11 @@ export function ChatWindow({ messages }: { messages: ChatMessage[] }) {
   return (
     <div className="chat-window">
       {messages.length === 0 ? (
-        <div className="empty-state"><h1>Ask IntelliDocs AI</h1><p>Upload documents, then ask questions grounded in their content.</p></div>
+        <div className="empty-state">
+          <div className="empty-icon">▤</div>
+          <h1>Chat with your documents</h1>
+          <p>Upload a document to get started.</p>
+        </div>
       ) : (
         messages.map((message) => (
           <article key={message.id} className={`message ${message.role}`}>
